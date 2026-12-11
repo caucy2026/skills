@@ -7,6 +7,8 @@ description: Build, sign/notarize, package, real-launch test, and publish KEMI�
 
 Deliver a traceable KEMI传书 release, not merely a successful build or upload.
 
+For desktop builds affecting 键鼠通 (LAN Mouse), follow [Mac and Windows cross-screen acceptance](references/desktop-mouse-acceptance.md) before publishing.
+
 ## Product boundary
 
 - Work only on KEMI传书 / KEMI Send (`org.kemi.send`) and its repository.
@@ -20,8 +22,8 @@ Deliver a traceable KEMI传书 release, not merely a successful build or upload.
 2. Define the requested platforms and release version. Keep the Flutter version/build number and any platform-specific version files consistent. Preserve unrelated worktree changes.
 3. Build with the repository-pinned toolchain and project-local caches. Use the platform path mandated by the runbook; do not substitute an old package when a target cannot be built.
 4. Validate the immutable artifact identity `(absolute path, byte count, SHA-256)` and every platform gate in [references/release-checklist.md](references/release-checklist.md).
-5. For macOS, use the repository signing/notarization script and run `scripts/verify_macos_distribution.sh` in the full host security context. The final ZIP must be created after stapling and must contain no `._*` or `__MACOSX/` AppleDouble entries. Ordinary `unzip` extraction—not only `ditto`—is mandatory because AppleDouble materialization can invalidate an otherwise notarized app.
-6. Before publication, start the exact final artifact or an ordinary-unzip copy. Confirm a real application window and a live process after a meaningful wait; a launch command returning successfully is not evidence. For a public macOS package, also download the CDN object, extract it normally, pass Gatekeeper's ordinary first-open flow, and confirm the downloaded App stays running.
+5. For macOS, use the repository signing/notarization script and run the project verifier `support/scripts/verify_macos_distribution.sh` when present (otherwise the skill verifier) in the full host security context. The final ZIP must be created after stapling and must contain no `._*` or `__MACOSX/` AppleDouble entries. Ordinary `unzip` extraction—not only `ditto`—is mandatory because AppleDouble materialization can invalidate an otherwise notarized app.
+6. Before publication, start the exact final artifact or an ordinary-unzip copy. Confirm a real application window and a live process after a meaningful wait; a launch command returning successfully is not evidence. For a public macOS package, also download the CDN object, extract it normally, pass Gatekeeper's ordinary first-open flow, and confirm the downloaded App stays running. For a single-instance desktop client already running the verified build, follow the CDN comparison procedure in the desktop acceptance reference.
 7. Obtain explicit authorization immediately before external mutations. Publish Common through the installed `kemi-send-common-release` workflow and the KEMI market through `kemi-market-publish`. Query existing state first and update existing records; do not create duplicates or repeat an upload whose exact version and hash are already online.
 8. Re-download every changed CDN object and compare byte count and SHA-256/MD5 with the immutable local artifact. Verify storefront visibility without a category filter, download/install availability, old-version positive update response, current-version negative update response, and `force_update=false` unless explicitly required.
 9. Record non-secret evidence in the repository release notes: commit, version, platforms, artifact identity, signing/notarization, real launch, Common resource IDs/URLs, market app IDs/URLs, update checks, unchanged platforms, and blockers. Remove password, bearer-token, upload-token, and temporary authenticated-session files.

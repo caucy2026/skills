@@ -30,7 +30,7 @@ Do not reuse a check after the artifact bytes change. A matching path or filenam
 - main executable and required native helpers contain both `x86_64` and `arm64` when Universal is promised
 - `codesign --verify --deep --strict`, `stapler validate`, and `spctl --assess --type execute` pass in a full host context
 - notarization submission is `Accepted`; Gatekeeper reports `Notarized Developer ID`
-- exact final ZIP starts with a real window; the CDN-downloaded copy also passes ordinary first-open and remains running
+- exact final ZIP starts with a real window; the CDN copy passes ordinary extraction and Gatekeeper; record its launch or the verified single-instance evidence described in [desktop acceptance](desktop-mouse-acceptance.md)
 
 An archive that works only when extracted with `ditto` fails this gate.
 
