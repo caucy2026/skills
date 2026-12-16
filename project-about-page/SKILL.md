@@ -1,6 +1,6 @@
 ---
 name: project-about-page
-description: Design, implement, review, or migrate an application's About page, truthful product description, capability list, promotional carousel, offline fallback, and secure resource cache. Use when a project needs a 关于页、产品介绍、宣传图轮播 or reusable About-page specification; do not use for app-store listings or application self-update flows.
+description: Design, implement, review, or migrate an application's About page, truthful product description, capability list, promotional carousel, offline fallback, and secure resource cache. Use for 关于页、产品介绍、宣传图下载、换图、排序、缓存刷新、KEMI 传书或 kemi_s1_xc 资源更新. Excludes app-store listings and application self-updates.
 ---
 
 # Project About Page
@@ -20,6 +20,8 @@ Before designing or changing UI, identify from the target project:
 Do not inherit another project's product name, slogans, format count, endpoint, cache location, virtual host, colors, or performance claims. Mark missing evidence as unresolved instead of inventing content. Claims such as offline, private, secure, fast, or support for N formats require test or source evidence.
 
 ## Route the work
+
+For KEMI Send (KEMI 传书) or the shared KEMI series carousel, read [宣传图下载、更新与验收](references/kemi-send-carousel.md) first. Send reuses a valid cache when the resource version matches. Bump the resource version even for reordering. The OFFICE manifest comparison below applies only to that client. A documentation or download request does not authorize changing shared live assets.
 
 Read [references/about-page-playbook.md](references/about-page-playbook.md) completely when implementing, migrating, or auditing the page. Use its KEMI OFFICE values only as a labeled worked example; replace every project-specific value before delivery.
 
