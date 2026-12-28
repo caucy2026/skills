@@ -4,6 +4,8 @@
 
 2026-10-08 已将本机 20 个游戏研发、SWDOL、VibeKits 仿真、项目交接和安全清理类全局技能完整迁移到 [skills-game](https://github.com/caucy2026/skills-game)，本仓库不再重复保存这些同名目录。 Grok Bot box→101 sim playbook lives in [bot-kemi-box](bot-kemi-box/SKILL.md), with fuller experience backup in https://github.com/caucy2026/grok.skills.vibekits.
 
+**跨智能体协同总入口**：[GitHub-PR-Dot-MCP-总入口指南.md](GitHub-PR-Dot-MCP-总入口指南.md)（从 0 绑定 GitHub 与云端 Dot、智能体创建 PR、经远程 HTTPS 自定义 MCP 驱动本机完成任务与四维反审计总导航；配套技能 [github-pr-dot-mcp-orchestration](github-pr-dot-mcp-orchestration/SKILL.md)）。
+
 ## 技能目录
 
 - [apk-touch-feedback](apk-touch-feedback/SKILL.md)
