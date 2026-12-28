@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub PR × 云端 Dot × 远程 MCP 全链路协同"
+  short_description: "从 0 绑定 GitHub 与云端 Dot，智能体建 PR 经远程 HTTPS 自定义 MCP 驱动本机完成任务并四维反审计"
+  default_prompt: "使用 $github-pr-dot-mcp-orchestration 从 0 开始完成 GitHub 协作仓绑定云端 Dot、本机远程 HTTPS 自定义 MCP 部署与验收、智能体创建任务 PR / DOT-CMD 派单，并在 Dot 回写 DOT-ACK 后完成四维独立反审计。"
